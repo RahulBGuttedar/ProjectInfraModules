@@ -1,12 +1,12 @@
 resource "azurerm_resource_group" "rg" {
-  name     = var.resource_group_name
-  location = var.location
+  name     = var.rg_name
+  location = var.rg_location
 }
 
 # simple vnet and subnet used by VM module
 resource "azurerm_virtual_network" "vnet" {
   name                = "${var.resource_group_name}-vnet"
-  address_space       = ["10.0.0.0/16"]
+  address_space       = var.address_space
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
 }
@@ -15,7 +15,7 @@ resource "azurerm_subnet" "subnet" {
   name                 = "subnet-1"
   resource_group_name  = azurerm_resource_group.rg.name
   virtual_network_name = azurerm_virtual_network.vnet.name
-  address_prefixes     = ["10.0.1.0/24"]
+  address_prefixes     = var.address_prefix
 }
 
 # Create a NIC for VM module
@@ -58,7 +58,19 @@ module "virtual_machine" {
   resource_group_name = azurerm_resource_group.rg.name
   location            = azurerm_resource_group.rg.location
   vm_name             = "${var.resource_group_name}-vm"
-  admin_username      = "azureuser"
-  admin_password      = "ChangeMe123!" # replace with sensitive var or use SSH keys
+  admin_username      = var.admin_user
+  admin_password      = var.admin_pass 
   network_interface_id = azurerm_network_interface.nic.id
 }
+
+# 6. AKS - in northeurope region for better quota availability
+module "aks" {
+  source              = "./modules/aks"
+  resource_group_name = var.resource_group_name
+  location            = var.aks_location
+  aks_name            = var.aks_name
+  dns_prefix          = var.dns_prefix
+  node_count          = var.node_count
+  node_vm_size        = var.node_vm_size
+}
+
