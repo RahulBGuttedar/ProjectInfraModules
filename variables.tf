@@ -3,12 +3,12 @@ variable "subscription_id" {
   description = "Azure subscription id"
 }
 
-variable "rg_location" {
+variable "location" {
   type = string
   default = "Central India"
 }
 
-variable "rg_name" {
+variable "resource_group_name" {
   type = string
   default = "rg-yw-project"
 }
