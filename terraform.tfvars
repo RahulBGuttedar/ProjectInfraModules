@@ -26,3 +26,7 @@ vmname_linux = "VM1"
 computer_name = "vm1"
 admin_user = "yamuna"
 admin_pass = "Yamuna@123"
+
+dns_prefix = 'aks'
+node_count = 2
+node_vm_size = 'Standard_DS2_v2'
