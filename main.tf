@@ -1,64 +1,64 @@
-#################################################
-# Resource Group - Already exists, commented out
-#################################################
-# resource "azurerm_resource_group" "rg" {
-#   name     = var.resource_group_name
-#   location = var.location
-# }
-
-#################################################
-# Modules
-#################################################
-
-# 1. Network
-module "network" {
-  source              = "./modules/network"
-  resource_group_name = var.resource_group_name
-  location            = var.location
-  vnet_name           = var.vnet_name
-  subnet_name         = var.subnet_name
-  nsg_name            = var.nsg_name
+resource "azurerm_resource_group" "rg" {
+  name     = var.resource_group_name
+  location = var.location
 }
 
-# 2. Storage
-module "storage" {
-  source               = "./modules/storage"
-  resource_group_name  = var.resource_group_name
-  location             = var.location
-  storage_account_name = var.storage_account_name
+# simple vnet and subnet used by VM module
+resource "azurerm_virtual_network" "vnet" {
+  name                = "${var.resource_group_name}-vnet"
+  address_space       = ["10.0.0.0/16"]
+  location            = azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
 }
 
-# 3. Key Vault
-module "keyvault" {
-  source              = "./modules/keyvault"
-  resource_group_name = var.resource_group_name
-  location            = var.location
-  keyvault_name       = var.keyvault_name
+resource "azurerm_subnet" "subnet" {
+  name                 = "subnet-1"
+  resource_group_name  = azurerm_resource_group.rg.name
+  virtual_network_name = azurerm_virtual_network.vnet.name
+  address_prefixes     = ["10.0.1.0/24"]
 }
 
-# 4. Log Analytics
-module "loganalytics" {
-  source              = "./modules/loganalytics"
-  resource_group_name = var.resource_group_name
-  location            = var.location
-  log_analytics_name  = var.log_analytics_name
+# Create a NIC for VM module
+resource "azurerm_network_interface" "nic" {
+  name                = "${var.resource_group_name}-nic"
+  location            = azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
+
+  ip_configuration {
+    name                          = "ipconfig1"
+    subnet_id                     = azurerm_subnet.subnet.id
+    private_ip_address_allocation = "Dynamic"
+  }
 }
 
-# 5. Container Registry (ACR)
-module "acr" {
-  source              = "./modules/acr"
-  resource_group_name = var.resource_group_name
-  location            = var.location
-  acr_name            = var.acr_name
+module "storage_account" {
+  source = "./modules/storage_account"
+  resource_group_name = azurerm_resource_group.rg.name
+  location            = azurerm_resource_group.rg.location
+  storage_account_name = "${var.resource_group_name}sa"
 }
 
-# 6. AKS - in northeurope region for better quota availability
-module "aks" {
-  source              = "./modules/aks"
-  resource_group_name = var.resource_group_name
-  location            = var.aks_location
-  aks_name            = var.aks_name
-  dns_prefix          = "aks-devopsepic"
-  node_count          = 2
-  node_vm_size        = "Standard_D2_v3"
+module "container_registry" {
+  source = "./modules/container_registry"
+  resource_group_name = azurerm_resource_group.rg.name
+  location            = azurerm_resource_group.rg.location
+  registry_name       = "${var.resource_group_name}acr"
+  sku                 = "Basic"
+}
+
+module "key_vault" {
+  source = "./modules/key_vault"
+  resource_group_name = azurerm_resource_group.rg.name
+  location            = azurerm_resource_group.rg.location
+  keyvault_name       = "${var.resource_group_name}-kv"
+}
+
+module "virtual_machine" {
+  source = "./modules/virtual_machine"
+  resource_group_name = azurerm_resource_group.rg.name
+  location            = azurerm_resource_group.rg.location
+  vm_name             = "${var.resource_group_name}-vm"
+  admin_username      = "azureuser"
+  admin_password      = "ChangeMe123!" # replace with sensitive var or use SSH keys
+  network_interface_id = azurerm_network_interface.nic.id
 }
