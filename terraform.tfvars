@@ -16,6 +16,6 @@ ipconfigname = "ipname1"
 
 computer_name = "vm1"
 
-dns_prefix = 'aks'
+dns_prefix = "aks"
 node_count = 2
-node_vm_size = 'Standard_DS2_v2'
+node_vm_size = "Standard_DS2_v2"
