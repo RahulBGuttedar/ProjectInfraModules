@@ -22,7 +22,7 @@ stages:
               command: 'init'
               workingDirectory: '$(System.DefaultWorkingDirectory)'
               backendServiceArm: '$(AZURE_ARM)'
-              backendAzureRmStorageAccountName: 'sunilyamuna1151'
+              backendAzureRmStorageAccountName: 'yamuna88351'
               backendAzureRmContainerName: 'tfstate'
               backendAzureRmKey: 'module.tfstate'   
           - task: TerraformTask@5
