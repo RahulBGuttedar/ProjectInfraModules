@@ -13,19 +13,8 @@ allocationMethod = "Static"
 nsg_name     = "nsg_yamuna"
 nic_name     = "nic_yamuna"
 ipconfigname = "ipname1"
-size           = "Standard_D2ads_v5"
 
-image = {
-  publisher = "Canonical"
-  offer     = "0001-com-ubuntu-server-jammy"
-  sku       = "22_04-lts-gen2"
-  version   = "latest"
-}
-
-vmname_linux = "VM1"
 computer_name = "vm1"
-admin_user = "yamuna"
-admin_pass = "Yamuna@123"
 
 dns_prefix = 'aks'
 node_count = 2
