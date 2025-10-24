@@ -1,28 +1,85 @@
-variable "resource_group_name" { type = string }
-variable "location" { type = string }
-variable "vm_name" { type = string }
-variable "vm_size" {
-  description = "Size of the virtual machine"
+variable "rg_name" {
   type        = string
-  default     = "Standard_D2s_v3"
+  description = "Resource Group name"
 }
 
-variable "network_interface_id" { type = string }
-variable "admin_username" { type = string }
-variable "admin_password" { type = string }
+variable "vnet_name" {
+  type        = string
+  description = "Virtual Network name"
+}
+
+variable "address_space" {
+  type        = list(string)
+  description = "Address space for VNet"
+}
+
+variable "subnet_name" {
+  type        = string
+  description = "Subnet name"
+}
+
+variable "address_prefix" {
+  type        = list(string)
+  description = "Address prefix for subnet"
+}
+
+variable "pubipname" {
+  type        = string
+  description = "Public IP name"
+}
+
+variable "allocationMethod" {
+  type        = string
+  description = "IP Allocation Method"
+}
+
+variable "nsg_name" {
+  type        = string
+  description = "Network Security Group name"
+}
+
+variable "nic_name" {
+  type        = string
+  description = "Network Interface name"
+}
+
+variable "ipconfigname" {
+  type        = string
+  description = "IP configuration name"
+}
+
+variable "size" {
+  type        = string
+  description = "VM Size"
+}
+
 variable "image" {
-  description = "Image details for VM"
   type = object({
     publisher = string
     offer     = string
     sku       = string
     version   = string
   })
-
-  default = {
-  publisher = "Canonical"
-  offer     = "0001-com-ubuntu-server-jammy"
-  sku       = "22_04-lts-gen2"
-  version   = "latest"
+  description = "Image details for VM"
 }
+
+variable "vmname_linux" {
+  type        = string
+  description = "Linux VM name"
+}
+
+variable "computer_name" {
+  type        = string
+  description = "Computer hostname"
+}
+
+variable "admin_user" {
+  type        = string
+  description = "Linux admin username"
+}
+
+variable "admin_pass" {
+  type        = string
+  description = "Linux admin password"
+  sensitive   = true
 }

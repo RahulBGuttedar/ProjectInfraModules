@@ -1,6 +1,10 @@
-terraform {
-  backend "azurerm" {
+terraform { 
+  cloud { 
     
-  }
-}
+    organization = "YamunaInfra" 
 
+    workspaces { 
+      name = "createInfra" 
+    } 
+  } 
+}
