@@ -1,3 +1,74 @@
+########## VM##########
+
+# VM
+variable "vnet_name" {
+  type        = string
+}
+
+variable "address_space" {
+  type        = list(string)
+}
+
+variable "subnet_name" {
+  type        = string
+}
+
+variable "address_prefix" {
+  type        = list(string)
+}
+
+variable "pubipname" {
+  type        = string
+}
+
+variable "allocationMethod" {
+  type        = string
+}
+
+variable "nsg_name" {
+  type        = string
+}
+
+variable "nic_name" {
+  type        = string
+}
+
+variable "ipconfigname" {
+  type        = string
+}
+
+variable "size" {
+  type        = string
+}
+
+variable "image" {
+  type = object({
+    publisher = string
+    offer     = string
+    sku       = string
+    version   = string
+  })
+}
+
+variable "vmname_linux" {
+  type        = string
+}
+
+variable "computer_name" {
+  type        = string
+}
+
+variable "admin_user" {
+  type        = string
+}
+
+variable "admin_pass" {
+  type        = string
+  sensitive   = true
+}
+
+
+
 #############################
 # AKS (Azure Kubernetes Service)
 #############################
@@ -42,7 +113,7 @@ variable "rg_name" {
   description = "Name of the resource group to store backend"
 }
 
-variable "location" {
+variable "rg_location" {
   type        = string
   description = "Azure region to deploy resources"
 }
