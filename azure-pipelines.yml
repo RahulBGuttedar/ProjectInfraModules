@@ -19,7 +19,6 @@ stages:
         displayName: "Terraform Apply"
         steps:
           - checkout: self
-
           - task: TerraformTask@5
             inputs:
               provider: 'azurerm'
