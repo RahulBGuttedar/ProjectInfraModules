@@ -37,28 +37,28 @@ stages:
               workingDirectory: '$(TF_WORKING_DIR)'
               environmentServiceNameAzureRM: '$(AZURE_ARM)'
 
-          - task: TerraformTask@5
-            inputs:
-              provider: 'azurerm'
-              command: 'apply'
-              workingDirectory: '$(TF_WORKING_DIR)'
-              environmentServiceNameAzureRM: '$(AZURE_ARM)'
+  #         - task: TerraformTask@5
+  #           inputs:
+  #             provider: 'azurerm'
+  #             command: 'apply'
+  #             workingDirectory: '$(TF_WORKING_DIR)'
+  #             environmentServiceNameAzureRM: '$(AZURE_ARM)'
 
-          - script: |
-              mkdir -p $(Pipeline.Workspace)/shared/ansible
-              terraform -chdir=$(TF_WORKING_DIR) output -raw ansible_inventory > $(Pipeline.Workspace)/shared/ansible/inventory.ini
-              echo "Generated inventory:"
-              cat $(Pipeline.Workspace)/shared/ansible/inventory.ini
-            displayName: "Generate Ansible Inventory"
+  #         - script: |
+  #             mkdir -p $(Pipeline.Workspace)/shared/ansible
+  #             terraform -chdir=$(TF_WORKING_DIR) output -raw ansible_inventory > $(Pipeline.Workspace)/shared/ansible/inventory.ini
+  #             echo "Generated inventory:"
+  #             cat $(Pipeline.Workspace)/shared/ansible/inventory.ini
+  #           displayName: "Generate Ansible Inventory"
 
-  - stage: config
-    dependsOn: infra
-    jobs:
-      - job: ansibleJob
-        displayName: "Configure VMs with Ansible"
-        steps:
-          - checkout: self
-          - script: |
-              export ANSIBLE_HOST_KEY_CHECKING=False
-              ansible-playbook -i $(Pipeline.Workspace)/shared/ansible/inventory.ini ansible/playbook.yml
-            displayName: "Run Ansible Playbook"
+  # - stage: config
+  #   dependsOn: infra
+  #   jobs:
+  #     - job: ansibleJob
+  #       displayName: "Configure VMs with Ansible"
+  #       steps:
+  #         - checkout: self
+  #         - script: |
+  #             export ANSIBLE_HOST_KEY_CHECKING=False
+  #             ansible-playbook -i $(Pipeline.Workspace)/shared/ansible/inventory.ini ansible/playbook.yml
+  #           displayName: "Run Ansible Playbook"
