@@ -1,10 +1,8 @@
-terraform { 
-  cloud { 
-    
-    organization = "YamunaInfra" 
-
-    workspaces { 
-      name = "createInfra" 
-    } 
-  } 
+terraform {
+  backend "remote" {
+    organization = "YamunaInfra"         
+    workspaces {
+      name = "createInfra"              
+    }
+  }
 }
