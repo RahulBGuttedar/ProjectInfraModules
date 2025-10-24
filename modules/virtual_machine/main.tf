@@ -1,25 +1,22 @@
-data "azurerm_resource_group" "existing_rg" {
-  name = var.rg_name
-}
 
 resource "azurerm_virtual_network" "example" {
   name                = var.vnet_name
-  location            = data.azurerm_resource_group.existing_rg.location
-  resource_group_name = data.azurerm_resource_group.existing_rg.name
+  location            = var.rg_location
+  resource_group_name = var.rg_name
   address_space       = var.address_space
 }
 
 resource "azurerm_subnet" "example" {
   name                 = var.subnet_name
-  resource_group_name  = data.azurerm_resource_group.existing_rg.name
+  resource_group_name  = var.rg_name
   virtual_network_name = azurerm_virtual_network.example.name
   address_prefixes     = var.address_prefix
 }
 
 resource "azurerm_network_security_group" "example" {
   name                = var.nsg_name
-  location            = data.azurerm_resource_group.existing_rg.location
-  resource_group_name = data.azurerm_resource_group.existing_rg.name
+  location            = var.rg_location
+  resource_group_name = var.rg_name
 
   security_rule {
     name                       = "ssh"
@@ -60,15 +57,15 @@ resource "azurerm_network_security_group" "example" {
 
 resource "azurerm_public_ip" "example" {
   name                = var.pubipname
-  resource_group_name = data.azurerm_resource_group.existing_rg.name
-  location            = data.azurerm_resource_group.existing_rg.location
+  resource_group_name = var.rg_name
+  location            = var.rg_location
   allocation_method   = var.allocationMethod
 }
 
 resource "azurerm_network_interface" "example" {
   name                = var.nic_name
-  location            = data.azurerm_resource_group.existing_rg.location
-  resource_group_name = data.azurerm_resource_group.existing_rg.name
+  location            = var.rg_location
+  resource_group_name = var.rg_name
 
   ip_configuration {
     name                          = var.ipconfigname
@@ -85,8 +82,8 @@ resource "azurerm_network_interface_security_group_association" "example" {
 
 resource "azurerm_virtual_machine" "main" {
   name                  = var.vmname_linux
-  location              = data.azurerm_resource_group.existing_rg.location
-  resource_group_name   = data.azurerm_resource_group.existing_rg.name
+  location              = var.rg_location
+  resource_group_name   = var.rg_name
   network_interface_ids = [azurerm_network_interface.example.id]
   vm_size               = var.size
 

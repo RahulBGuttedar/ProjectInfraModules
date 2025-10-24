@@ -3,7 +3,7 @@ variable "rg_name" {
   type        = string
 }
 
-variable "location" {
+variable "rg_location" {
   description = "Azure region to deploy resources"
   type        = string
 }

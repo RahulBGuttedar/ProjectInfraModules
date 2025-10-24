@@ -73,17 +73,13 @@ variable "admin_pass" {
 # AKS (Azure Kubernetes Service)
 #############################
 
-variable "resource_group_name" {
-  type        = string
-  description = "Resource Group name"
-}
 
 variable "prefix" {
   description = "Prefix used for resource naming."
   type        = string
 }
 
-variable "aks_location" {
+variable "location" {
   description = "Azure region where resources will be deployed."
   type        = string
 }
@@ -159,10 +155,6 @@ variable "object_id" {
 
 ####### ACR #######
 
-variable "resource_group_name" {
-  type        = string
-  description = "Resource Group name"
-}
 
 variable "container_registry_name" {
   type        = string

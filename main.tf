@@ -3,6 +3,7 @@
 module "virtual_machine" {
   source            = "./modules/virtual_machine"
   rg_name           = var.rg_name
+  rg_location       = var.rg_location
   vnet_name         = var.vnet_name
   address_space     = var.address_space
   subnet_name       = var.subnet_name
@@ -25,7 +26,7 @@ module "virtual_machine" {
 module "storage_account" {
   source                 = "./modules/storage_account"
   rg_name                = var.rg_name
-  location               = var.location
+  rg_location            = var.rg_location
   storage_account_prefix = var.storage_account_prefix
   container_name         = var.container_name
 }
@@ -35,6 +36,7 @@ module "storage_account" {
 module "container_registry" {
   source = "./modules/container_registry"
   resource_group_name     = var.resource_group_name
+  location 	          = var.location
   container_registry_name = var.container_registry_name
   georeplication_location = var.georeplication_location
 
@@ -45,6 +47,7 @@ module "container_registry" {
 module "key_vault" {
   source              = "./modules/key_vault"
   resource_group_name = var.resource_group_name
+  location            = var.location
   keyvault_name       = var.keyvault_name
   tenant_id           = var.tenant_id
   sku_name            = var.sku_name
@@ -57,7 +60,7 @@ module "aks" {
   source              = "./modules/aks"
   prefix              = var.prefix
   resource_group_name = var.resource_group_name
-  location            = var.aks_location
+  location            = var.location
   node_count          = var.node_count
   node_vm_size        = var.node_vm_size
   kubernetes_version  = var.kubernetes_version

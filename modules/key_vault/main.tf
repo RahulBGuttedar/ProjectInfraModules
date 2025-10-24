@@ -1,11 +1,8 @@
-data "azurerm_resource_group" "rg" {
-  name = var.resource_group_name
-}
 
 resource "azurerm_key_vault" "kv" {
   name                        = var.keyvault_name
-  location                    = data.azurerm_resource_group.rg.location
-  resource_group_name         = data.azurerm_resource_group.rg.name
+  location                    = var.location
+  resource_group_name         = var.resource_group_name
   tenant_id                   = var.tenant_id
   sku_name                    = var.sku_name
   purge_protection_enabled    = true

@@ -23,3 +23,8 @@ variable "object_id" {
   description = "Azure AD Object ID for access policy"
   type        = string
 }
+
+variable "location" {
+  description = "Location of the resource group containing the Key Vault"
+  type        = string
+}

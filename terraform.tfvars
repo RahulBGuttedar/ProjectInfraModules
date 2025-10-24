@@ -33,14 +33,14 @@ admin_pass     = "Yamuna@123"
 
 prefix              = "warrior-react"
 resource_group_name = "rg-aks-reactwr"
-aks_location            = "South Central US"
+location            = "South Central US"
 node_count          = 2
 node_vm_size        = "Standard_E2as_v6"
 kubernetes_version  = "1.32.7"
 
 
 ######Storage Account#######
-rg_name                = "rg-tfstate"
+
 storage_account_prefix = "tfstate"
 container_name         = "tfstate"
 

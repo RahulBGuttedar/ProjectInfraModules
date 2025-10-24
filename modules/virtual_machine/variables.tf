@@ -3,6 +3,13 @@ variable "rg_name" {
   description = "Resource Group name"
 }
 
+variable "rg_location" {
+  type        = string
+  description = "Resource Group location"
+}
+
+
+
 variable "vnet_name" {
   type        = string
   description = "Virtual Network name"

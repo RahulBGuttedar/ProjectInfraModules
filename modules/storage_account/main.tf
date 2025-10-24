@@ -1,6 +1,6 @@
 resource "azurerm_resource_group" "tfstate_rg" {
   name     = var.rg_name
-  location = var.location
+  location = var.rg_location
 }
 
 resource "random_integer" "rand" {
@@ -14,7 +14,6 @@ resource "azurerm_storage_account" "tfstate_sa" {
   location                 = azurerm_resource_group.tfstate_rg.location
   account_tier             = "Standard"
   account_replication_type = "LRS"
-  allow_blob_public_access = false
 
   tags = {
     environment = "terraform-backend"

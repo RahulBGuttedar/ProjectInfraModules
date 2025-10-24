@@ -12,3 +12,9 @@ variable "georeplication_location" {
   description = "Location for geo-replication"
   type        = string
 }
+
+variable "location" {
+  description = "Resource Group location"
+  type        = string
+}
+

@@ -24,24 +24,24 @@ output "backend_config" {
 ###### ACR ######
 
 output "acr_login_server" {
-  value       = module.acr.acr_login_server
+  value       = module.container_registry.acr_login_server
   description = "Login server URL of the ACR"
 }
 
 #### Key Vault ######
 
 output "keyvault_id" {
-  value       = module.keyvault.keyvault_id
+  value       = module.key_vault.keyvault_id
   description = "ID of the Key Vault"
 }
 
 output "keyvault_uri" {
-  value       = module.keyvault.keyvault_uri
+  value       = module.key_vault.keyvault_uri
   description = "URI of the Key Vault"
 }
 
 output "keyvault_name" {
-  value       = module.keyvault.keyvault_name
+  value       = module.key_vault.keyvault_name
   description = "Name of the Key Vault"
 }
 
@@ -49,12 +49,13 @@ output "keyvault_name" {
 ##### VM #########
 
 output "vm_ip" {
-  value       = module.vm.vm_ip
+  value       = module.virtual_machine.vm_ip
   description = "Public IP of the VM"
 }
 
 output "ansible_inventory" {
-  value       = module.vm.ansible_inventory
+  value       = module.virtual_machine.ansible_inventory
   description = "Ansible inventory for provisioning"
+  sensitive = true
 }
 
