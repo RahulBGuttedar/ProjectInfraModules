@@ -6,10 +6,16 @@ pool:
     - Agent.Name -equals yamunaselfhosted
 
 variables:
-  TF_WORKING_DIR: '.'  
-  AZURE_ARM: 'yamunaARM'                   
-  TF_CLOUD_ORG: 'YamunaInfra'            
-  TF_CLOUD_WORKSPACE: 'createInfra'       
+- group: TerraformCloudSecrets     # Terraform token stored here
+- name: TF_WORKING_DIR
+  value: '.'
+- name: AZURE_ARM
+  value: 'yamunaARM'
+- name: TF_CLOUD_ORG
+  value: 'YamunaInfra'
+- name: TF_CLOUD_WORKSPACE
+  value: 'createInfra'
+    
 
 stages:
   - stage: infra
