@@ -28,6 +28,7 @@ stages:
               terraformCloudHostname: 'app.terraform.io'
               terraformCloudOrganization: '$(TF_CLOUD_ORG)'
               terraformCloudWorkspace: '$(TF_CLOUD_WORKSPACE)'
+              backendServiceArm: '$(AZURE_ARM)'
 
           - task: TerraformTask@5
             inputs:
