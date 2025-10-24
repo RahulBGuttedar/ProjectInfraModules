@@ -28,7 +28,7 @@ stages:
               terraformCloudHostname: 'app.terraform.io'
               terraformCloudOrganization: '$(TF_CLOUD_ORG)'
               terraformCloudWorkspace: '$(TF_CLOUD_WORKSPACE)'
-              allowTelemetryCollection: false
+         
             env:
     
               TF_TOKEN_app_terraform_io: $(terraformToken)
