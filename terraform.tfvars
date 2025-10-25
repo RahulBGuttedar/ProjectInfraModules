@@ -1,5 +1,6 @@
 ######## VM #########
-
+vm_location       = "UK West"
+vm_resource_group = "rg-vm-warrior"
 vnet_name         = "warriorVnet"
 address_space     = ["10.6.0.0/16"]
 
