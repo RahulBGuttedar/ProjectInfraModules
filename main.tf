@@ -4,8 +4,8 @@ resource "azurerm_resource_group" "aks_rg" {
 }
 
 resource "azurerm_resource_group" "vm_rg" {
-  name     = "rg-vm-warrior"
-  location = "eastus" 
+  name     = var.vm_resource_group
+  location = var.vm_location
 }
 
 ######## VM #########
