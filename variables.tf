@@ -1,6 +1,15 @@
 ########## VM##########
 
 # VM
+
+variables "vm_resource_group" {
+  type = string
+}
+
+variable "vm_location" {
+  type = string
+}
+
 variable "vnet_name" {
   type        = string
 }
