@@ -3,13 +3,17 @@ resource "azurerm_resource_group" "aks_rg" {
   location = var.location
 }
 
+resource "azurerm_resource_group" "vm_rg" {
+  name     = "rg-vm-warrior"
+  location = "eastus"  # choose a region with available capacity
+}
 
 ######## VM #########
 
 module "virtual_machine" {
   source              = "./modules/virtual_machine"
-  resource_group_name = azurerm_resource_group.aks_rg.name
-  location            = azurerm_resource_group.aks_rg.location
+  resource_group_name = azurerm_resource_group.vm_rg.name
+  location            = azurerm_resource_group.vm_rg.location
   vnet_name           = var.vnet_name
   address_space       = var.address_space
   subnet_name         = var.subnet_name
