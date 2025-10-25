@@ -5,7 +5,7 @@ resource "azurerm_resource_group" "aks_rg" {
 
 resource "azurerm_resource_group" "vm_rg" {
   name     = "rg-vm-warrior"
-  location = "eastus"  # choose a region with available capacity
+  location = "eastus" 
 }
 
 ######## VM #########
