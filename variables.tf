@@ -2,7 +2,7 @@
 
 # VM
 
-variables "vm_resource_group" {
+variable "vm_resource_group" {
   type = string
 }
 
