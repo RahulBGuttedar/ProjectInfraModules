@@ -1,10 +1,10 @@
-variable "rg_name" {
-  description = "Name of the resource group to store backend"
+variable "resource_group_name" {
+  description = "The name of the resource group in which to create the storage account"
   type        = string
 }
 
-variable "rg_location" {
-  description = "Azure region to deploy resources"
+variable "location" {
+  description = "The Azure location where the storage account will be created"
   type        = string
 }
 
