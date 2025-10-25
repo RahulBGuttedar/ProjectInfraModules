@@ -29,7 +29,7 @@ admin_pass     = "Yamuna@123"
 #######AKS###########
 
 prefix              = "warrior-react"
-resource_group_name = "rg-aks-reactwr"
+resource_group_name = "warriorRG"
 location            = "westeurope"
 node_count          = 2
 node_vm_size        = "Standard_E2as_v6"
@@ -49,7 +49,7 @@ georeplication_location   = "East Asia"
 
 ####### key vault #####
 
-keyvault_name       = "WarriorKey123"
+keyvault_name       = "WarriorKeyvault12"
 tenant_id           = "2733fa4c-a71e-48e7-a836-12c357df6e85"
 sku_name            = "standard"
 object_id           = "5a6243f0-d76e-44bd-b444-46462d3ace1b"
