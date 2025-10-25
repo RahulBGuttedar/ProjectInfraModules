@@ -1,8 +1,5 @@
 ######## VM #########
 
-rg_name           = "warriorRG"
-rg_location       = "East US 2"
-
 vnet_name         = "warriorVnet"
 address_space     = ["10.6.0.0/16"]
 
@@ -33,7 +30,7 @@ admin_pass     = "Yamuna@123"
 
 prefix              = "warrior-react"
 resource_group_name = "rg-aks-reactwr"
-location            = "South Central US"
+location            = "westeurope"
 node_count          = 2
 node_vm_size        = "Standard_E2as_v6"
 kubernetes_version  = "1.32.7"
