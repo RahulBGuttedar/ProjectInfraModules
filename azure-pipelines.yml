@@ -1,9 +1,7 @@
 trigger: none
 
 pool:
-  name: Newpool
-  demands:
-    - Agent.Name -equals yamunaselfhosted
+  name: Linuxagent
 
 variables:
 - group: TerraformCloudSecrets     # Terraform token stored here
