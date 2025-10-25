@@ -104,16 +104,6 @@ variable "kubernetes_version" {
 # Azure Storage 
 #############################
 
-variable "rg_name" {
-  type        = string
-  description = "Name of the resource group to store backend"
-}
-
-variable "rg_location" {
-  type        = string
-  description = "Azure region to deploy resources"
-}
-
 variable "storage_account_prefix" {
   type        = string
   description = "Prefix for storage account name"
