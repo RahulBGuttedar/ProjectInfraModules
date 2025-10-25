@@ -3,18 +3,13 @@ resource "azurerm_resource_group" "aks_rg" {
   location = var.location
 }
 
-resource "azurerm_resource_group" "tfstate_rg" {
-  name     = var.rg_name
-  location = var.rg_location
-}
-
 
 ######## VM #########
 
 module "network" {
   source = "./modules/network"
-  resource_group_name = azurerm_resource_group.tfstate_rg.name
-  location            = azurerm_resource_group.tfstate_rg.location
+  resource_group_name = azurerm_resource_group.aks_rg.name
+  location            = azurerm_resource_group.aks_rg.location
   vnet_name           = var.vnet_name
   address_space       = var.address_space
   subnet_name         = var.subnet_name
@@ -28,8 +23,8 @@ module "network" {
 
 module "virtual_machine" {
   source              = "./modules/virtual_machine"
-  resource_group_name = azurerm_resource_group.tfstate_rg.name
-  location            = azurerm_resource_group.tfstate_rg.location
+  resource_group_name = azurerm_resource_group.aks_rg.name
+  location            = azurerm_resource_group.aks_rg.location
   subnet_id           = module.network.subnet_id
   nic_id              = module.network.nic_id
   vmname_linux        = var.vmname_linux
@@ -45,8 +40,8 @@ module "virtual_machine" {
 
 module "storage_account" {
   source                 = "./modules/storage_account"
-  location            = azurerm_resource_group.tfstate_rg.location
-  resource_group_name = azurerm_resource_group.tfstate_rg.name
+  location            = azurerm_resource_group.aks_rg.location
+  resource_group_name = azurerm_resource_group.aks_rg.name
   storage_account_prefix = var.storage_account_prefix
   container_name         = var.container_name
 }
