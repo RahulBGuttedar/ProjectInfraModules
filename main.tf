@@ -19,8 +19,8 @@ module "virtual_machine" {
   allocationMethod    = var.allocationMethod
   nic_name            = var.nic_name
   ipconfigname        = var.ipconfigname
-  subnet_id           = module.network.subnet_id
-  nic_id              = module.network.nic_id
+  subnet_id           = var.subnet_id
+  nic_id              = var.nic_id
   vmname_linux        = var.vmname_linux
   computer_name       = var.computer_name
   admin_user          = var.admin_user
