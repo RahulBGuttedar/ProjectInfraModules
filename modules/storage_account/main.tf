@@ -1,7 +1,3 @@
-resource "azurerm_resource_group" "tfstate_rg" {
-  name     = var.rg_name
-  location = var.rg_location
-}
 
 resource "random_integer" "rand" {
   min = 10000
@@ -10,8 +6,8 @@ resource "random_integer" "rand" {
 
 resource "azurerm_storage_account" "tfstate_sa" {
   name                     = lower("${var.storage_account_prefix}${random_integer.rand.result}")
-  resource_group_name      = azurerm_resource_group.tfstate_rg.name
-  location                 = azurerm_resource_group.tfstate_rg.location
+  resource_group_name      = var.resource_group_name
+  location                 = var.location
   account_tier             = "Standard"
   account_replication_type = "LRS"
 
