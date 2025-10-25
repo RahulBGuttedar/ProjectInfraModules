@@ -6,8 +6,8 @@ resource "azurerm_resource_group" "aks_rg" {
 
 ######## VM #########
 
-module "network" {
-  source = "./modules/network"
+module "virtual_machine" {
+  source              = "./modules/virtual_machine"
   resource_group_name = azurerm_resource_group.aks_rg.name
   location            = azurerm_resource_group.aks_rg.location
   vnet_name           = var.vnet_name
@@ -19,12 +19,6 @@ module "network" {
   allocationMethod    = var.allocationMethod
   nic_name            = var.nic_name
   ipconfigname        = var.ipconfigname
-}
-
-module "virtual_machine" {
-  source              = "./modules/virtual_machine"
-  resource_group_name = azurerm_resource_group.aks_rg.name
-  location            = azurerm_resource_group.aks_rg.location
   subnet_id           = module.network.subnet_id
   nic_id              = module.network.nic_id
   vmname_linux        = var.vmname_linux
