@@ -1,9 +1,9 @@
-variable "rg_name" {
+variable "resource_group_name" {
   type        = string
   description = "Resource Group name"
 }
 
-variable "rg_location" {
+variable "location" {
   type        = string
   description = "Resource Group location"
 }
