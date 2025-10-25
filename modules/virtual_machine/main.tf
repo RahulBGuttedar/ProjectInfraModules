@@ -1,8 +1,8 @@
 
 resource "azurerm_virtual_machine" "main" {
   name                  = var.vmname_linux
-  location              = var.rg_location
-  resource_group_name   = var.rg_name
+  location              = var.location
+  resource_group_name   = var.resource_group_name
   network_interface_ids = [azurerm_network_interface.example.id]
   vm_size               = var.size
 
