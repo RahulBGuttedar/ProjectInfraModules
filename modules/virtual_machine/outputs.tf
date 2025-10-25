@@ -10,3 +10,11 @@ ${azurerm_public_ip.example.ip_address} ansible_user=${var.admin_user} ansible_s
 EOT
   description = "Ansible inventory file content for VM provisioning"
 }
+
+output "subnet_id" {
+  value = azurerm_subnet.example.id    
+}
+
+output "nic_id" {
+  value = azurerm_network_interface.example.id
+}
