@@ -1,6 +1,9 @@
-output "storage_account_id" {
-  value = azurerm_storage_account.sa.id
-}
-output "primary_blob_endpoint" {
-  value = azurerm_storage_account.sa.primary_blob_endpoint
+output "backend_config" {
+  value = {
+   
+    storage_account_name = azurerm_storage_account.tfstate_sa.name
+    container_name       = azurerm_storage_container.tfstate_container.name
+    key                  = "terraform.tfstate"
+  }
+  description = "Values needed for backend configuration"
 }

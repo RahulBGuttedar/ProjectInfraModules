@@ -1,11 +1,32 @@
+
 resource "azurerm_key_vault" "kv" {
   name                        = var.keyvault_name
   location                    = var.location
   resource_group_name         = var.resource_group_name
-  tenant_id                   = data.azurerm_client_config.current.tenant_id
-  sku_name                    = "standard"
-  soft_delete_enabled         = true
-  purge_protection_enabled    = false
+  tenant_id                   = var.tenant_id
+  sku_name                    = var.sku_name
+  purge_protection_enabled    = true
+  soft_delete_retention_days  = 90
+
+  tags = {
+    environment = "dev"
+  }
 }
 
-data "azurerm_client_config" "current" {}
+// resource "azurerm_key_vault_access_policy" "policy" {
+//   key_vault_id = azurerm_key_vault.kv.id
+//   tenant_id    = var.tenant_id
+//   object_id    = var.object_id
+
+//   key_permissions = [
+//     "Get",
+//     "List",
+//     "Create",
+//   ]
+
+//   secret_permissions = [
+//     "Get",
+//     "List",
+//     "Set",
+//   ]
+// }

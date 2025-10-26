@@ -1,6 +1,20 @@
-output "vm_id" {
-  value = azurerm_linux_virtual_machine.vm.id
+output "vm_ip" {
+  value       = azurerm_public_ip.example.ip_address
+  description = "Public IP of the VM"
 }
-output "vm_public_ip" {
-  value = try(azurerm_linux_virtual_machine.vm.public_ip_address, "")
+
+output "ansible_inventory" {
+  value = <<EOT
+[web]
+${azurerm_public_ip.example.ip_address} ansible_user=${var.admin_user} ansible_ssh_pass=${var.admin_pass}
+EOT
+  description = "Ansible inventory file content for VM provisioning"
+}
+
+output "subnet_id" {
+  value = azurerm_subnet.example.id    
+}
+
+output "nic_id" {
+  value = azurerm_network_interface.example.id
 }

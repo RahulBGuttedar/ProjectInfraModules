@@ -1,39 +1,70 @@
 trigger: none
 
 pool:
-  name: 'Newpool'
-  
+  name: Linuxagent
+
 variables:
-  # TF_WORKING_DIR: 'azureKeyVault'
-  AZURE_ARM: 'yamunaARM'
+- group: TerraformCloudSecrets     # Terraform token stored here
+- name: TF_WORKING_DIR
+  value: '.'
+- name: AZURE_ARM
+  value: 'yamunaARM'
+- name: TF_CLOUD_ORG
+  value: 'YamunaInfra'
+- name: TF_CLOUD_WORKSPACE
+  value: 'createInfra'
+    
 
 stages:
   - stage: infra
+    displayName: "Provision All Resources"
     jobs:
       - job: terraformJob
-        displayName: "Provision Infrastructure with Terraform"
+        displayName: "Terraform Apply"
         steps:
           - checkout: self
-
-
-          - task: TerraformTask@5
+          - task: AzureCLI@2
+            displayName: 'Terraform Init (Terraform Cloud)'
             inputs:
-              provider: 'azurerm'
-              command: 'init'
-              workingDirectory: '$(System.DefaultWorkingDirectory)'
-              backendServiceArm: '$(AZURE_ARM)'
-              backendAzureRmStorageAccountName: 'yamuna88351'
-              backendAzureRmContainerName: 'tfstate'
-              backendAzureRmKey: 'module.tfstate'   
+              azureSubscription: '$(AZURE_ARM)'
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              workingDirectory: '$(TF_WORKING_DIR)'
+              inlineScript: |
+                echo "Initializing Terraform Cloud backend..."
+                terraform init -input=false
+            env:
+              TF_TOKEN_app_terraform_io: $(terraformToken)
+
           - task: TerraformTask@5
             inputs:
               provider: 'azurerm'
               command: 'plan'
-              workingDirectory: '$(System.DefaultWorkingDirectory)'
+              workingDirectory: '$(TF_WORKING_DIR)'
               environmentServiceNameAzureRM: '$(AZURE_ARM)'
-          # - task: TerraformTask@5
-          #   inputs:
-          #     provider: 'azurerm'
-          #     command: 'apply'
-          #     workingDirectory: '$(System.DefaultWorkingDirectory)'
-          #     environmentServiceNameAzureRM: '$(AZURE_ARM)'
+
+          - task: TerraformTask@5
+            inputs:
+              provider: 'azurerm'
+              command: 'apply'
+              workingDirectory: '$(TF_WORKING_DIR)'
+              environmentServiceNameAzureRM: '$(AZURE_ARM)'
+
+          - script: |
+              mkdir -p $(Pipeline.Workspace)/shared/ansible
+              terraform -chdir=$(TF_WORKING_DIR) output -raw ansible_inventory > $(Pipeline.Workspace)/shared/ansible/inventory.ini
+              echo "Generated inventory:"
+              cat $(Pipeline.Workspace)/shared/ansible/inventory.ini
+            displayName: "Generate Ansible Inventory"
+
+  - stage: config
+    dependsOn: infra
+    jobs:
+      - job: ansibleJob
+        displayName: "Configure VMs with Ansible"
+        steps:
+          - checkout: self
+          - script: |
+              export ANSIBLE_HOST_KEY_CHECKING=False
+              ansible-playbook -i $(Pipeline.Workspace)/shared/ansible/inventory.ini ansible/playbook.yml
+            displayName: "Run Ansible Playbook"
